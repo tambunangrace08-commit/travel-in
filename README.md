@@ -65,8 +65,8 @@ This project uses Vercel's Container Runtime (currently in Beta) with FrankenPHP
 Before deploying:
 
 1. Create a persistent PostgreSQL database and an S3-compatible bucket. SQLite and the local filesystem are not persistent across Vercel instances.
-2. Set Vercel environment variables for `APP_KEY`, `APP_URL`, `DB_CONNECTION=pgsql`, `DB_URL`, `FILESYSTEM_PRIVATE_DRIVER=s3`, `FILESYSTEM_PUBLIC_DRIVER=s3`, and the `AWS_*` bucket credentials. Keep secrets in Vercel settings, never in the repository.
-3. Set `AWS_URL` to the public base URL for the bucket so public driver/car photos load. Keep private documents private; they are served through the app's authorization checks.
+2. Set Vercel environment variables for `APP_KEY`, `APP_URL`, `DB_CONNECTION=pgsql`, `DB_URL`, `FILESYSTEM_PRIVATE_DRIVER=s3`, `FILESYSTEM_PUBLIC_DRIVER=s3`, and the `AWS_*` credentials. Keep secrets in Vercel settings, never in the repository.
+3. Use separate object-storage buckets: `AWS_PRIVATE_BUCKET` for identity documents (keep it private) and `AWS_PUBLIC_BUCKET` for driver/car photos. Set `AWS_PUBLIC_URL` to the public base URL for the public bucket so those photos load. The app serves private documents through its authorization checks.
 4. Run `php artisan migrate --force` once against the production database before serving traffic. Do not run migrations at container startup.
 5. Deploy with `vercel deploy --prod`, or connect the repository in Vercel for automatic deployments.
 
